@@ -212,6 +212,15 @@ h1, h2, .navbar-brand, .price, .display-5, .display-6 {
   background: #fff3bf;
 }
 
+.rating {
+  text-align: center;
+}
+
+.rating .baby-row,
+.rating .star-row {
+  justify-content: center;
+}
+
 .baby-row {
   display: flex;
   flex-wrap: wrap;

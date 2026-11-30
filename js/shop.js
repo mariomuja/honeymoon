@@ -119,11 +119,20 @@ function paintShop() {
     if (!button) return
     const input = document.querySelector(`#qty-${button.dataset.add}`)
     addMenu(button.dataset.add, input?.value)
-    const toast = document.querySelector("#added")
     const menu = menus.find((entry) => entry.id === button.dataset.add)
-    if (toast && menu) {
-      toast.textContent = `${menu.name} is in the basket.`
-      toast.classList.remove("d-none")
+    const note = document.querySelector("#drawer-note")
+    if (note && menu) {
+      note.textContent = `${menu.name} is in the basket.`
+      note.classList.remove("d-none")
+    }
+    button.textContent = "Added"
+    window.setTimeout(() => {
+      button.textContent = "Add to basket"
+    }, 1200)
+    const toast = document.querySelector("#added")
+    if (toast && menu && window.bootstrap?.Toast) {
+      toast.querySelector(".toast-body").textContent = `${menu.name} is in the basket.`
+      window.bootstrap.Toast.getOrCreateInstance(toast, { delay: 2200 }).show()
     }
     paintDrawer()
   })
