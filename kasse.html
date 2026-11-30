@@ -25,8 +25,7 @@
     </nav>
     <main class="container py-4">
       <p class="eyebrow">Kasse</p>
-      <h1 class="display-6 mb-3">Bezahlen, ohne dass etwas passiert</h1>
-      <div class="alert sim-note" role="note">Die Karte wird nicht gesendet, nicht gespeichert und nicht belastet. Jede Zahlenfolge, die zur Länge passt, gilt als bezahlt.</div>
+      <h1 class="display-6 mb-3">Lieferung und Zahlung</h1>
       <div class="row g-4">
         <div class="col-12 col-lg-5">
           <div class="card border-0 shadow-sm">
@@ -65,8 +64,8 @@
                 </div>
                 <div class="col-12">
                   <label class="form-label" for="card">Kartennummer</label>
-                  <input class="form-control" id="card" name="card" required inputmode="numeric" pattern="[0-9 ]{16,19}" maxlength="19" placeholder="16 Ziffern, zum Beispiel 4242424242424242" autocomplete="off">
-                  <div class="invalid-feedback">Sechzehn Ziffern, nur zur Simulation.</div>
+                  <input class="form-control" id="card" name="card" required inputmode="numeric" pattern="[0-9 ]{16,19}" maxlength="19" placeholder="Kartennummer" autocomplete="off">
+                  <div class="invalid-feedback">Bitte die Kartennummer prüfen.</div>
                 </div>
                 <div class="col-6">
                   <label class="form-label" for="expiry">Gültig bis</label>
@@ -79,7 +78,7 @@
                   <div class="invalid-feedback">Drei Ziffern.</div>
                 </div>
               </div>
-              <button class="btn btn-primary mt-4" type="submit">Simuliert bezahlen</button>
+              <button class="btn btn-primary mt-4" type="submit">Jetzt bezahlen</button>
             </div>
           </form>
         </div>

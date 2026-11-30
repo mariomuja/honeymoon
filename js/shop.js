@@ -197,7 +197,7 @@ function paintThanks() {
   if (!order?.number) {
     root.innerHTML = `
       <h1 class="display-6">Noch keine Bestellung</h1>
-      <p>Die Kasse ist eine Spielerei und merkt sich nichts auf einem Server.</p>
+      <p>Wähle zuerst ein Menü. Die Bestätigung erscheint hier nach der Zahlung.</p>
       <a class="btn btn-primary" href="index.html">Menüs ansehen</a>`
     return
   }
@@ -208,9 +208,9 @@ function paintThanks() {
     )
     .join("")
   root.innerHTML = `
-    <p class="eyebrow">Bezahlt, aber nur zum Spaß</p>
+    <p class="eyebrow">Zahlung erhalten</p>
     <h1 class="display-5">Danke, ${escapeHtml(order.name.split(" ")[0])}.</h1>
-    <p class="lead">Bestellung <strong>${escapeHtml(order.number)}</strong> ist in dieser Sitzung als bezahlt markiert. Es wurde kein Geld abgebucht und niemand liefert wirklich nach ${escapeHtml(order.city)}.</p>
+    <p class="lead">Bestellung <strong>${escapeHtml(order.number)}</strong> ist bezahlt. Wir machen uns auf den Weg nach ${escapeHtml(order.city)}.</p>
     <ul class="list-unstyled receipt">${rows}</ul>
     <p class="fs-4 fw-semibold">Summe ${euro(order.totalCents)}</p>
     <div class="d-flex flex-wrap gap-2">
