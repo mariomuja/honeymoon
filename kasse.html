@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Kasse · Honeymoon Löffel</title>
+    <title>Checkout · Honeymoon</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -20,65 +20,65 @@
           </span>
           <span class="brand-tag">Mario's Honeymoon - order your meal today</span>
         </a>
-        <a class="btn btn-outline-primary btn-sm ms-auto" href="index.html">Zurück zu den Menüs</a>
+        <a class="btn btn-outline-primary btn-sm ms-auto" href="index.html">Back to the menus</a>
       </div>
     </nav>
     <main class="container py-4">
-      <p class="eyebrow">Kasse</p>
-      <h1 class="display-6 mb-3">Lieferung und Zahlung</h1>
+      <p class="eyebrow">Checkout</p>
+      <h1 class="display-6 mb-3">Delivery and payment</h1>
       <div class="row g-4">
         <div class="col-12 col-lg-5">
           <div class="card border-0 shadow-sm">
             <div class="card-body">
-              <h2 class="h5">Bestellung</h2>
+              <h2 class="h5">Order</h2>
               <div id="checkout-lines"></div>
-              <p id="checkout-empty" class="text-secondary d-none">Der Korb ist leer. <a href="index.html">Menü wählen</a></p>
-              <p class="fs-5 fw-semibold mt-3 mb-0">Summe <span id="checkout-total">0,00 €</span></p>
+              <p id="checkout-empty" class="text-secondary d-none">The basket is empty. <a href="index.html">Choose a menu</a></p>
+              <p class="fs-5 fw-semibold mt-3 mb-0">Total <span id="checkout-total">€0.00</span></p>
             </div>
           </div>
         </div>
         <div class="col-12 col-lg-7">
           <form id="pay-form" class="card border-0 shadow-sm" novalidate>
             <div class="card-body">
-              <h2 class="h5">Lieferung und Karte</h2>
+              <h2 class="h5">Delivery and card</h2>
               <div class="row g-3">
                 <div class="col-12">
                   <label class="form-label" for="parentName">Name</label>
                   <input class="form-control" id="parentName" name="parentName" required maxlength="80" autocomplete="name">
-                  <div class="invalid-feedback">Bitte einen Namen eintragen.</div>
+                  <div class="invalid-feedback">Please enter a name.</div>
                 </div>
                 <div class="col-12 col-md-4">
-                  <label class="form-label" for="zip">PLZ</label>
-                  <input class="form-control" id="zip" name="zip" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code">
-                  <div class="invalid-feedback">Fünf Ziffern.</div>
+                  <label class="form-label" for="zip">Postcode</label>
+                  <input class="form-control" id="zip" name="zip" required pattern="[A-Za-z0-9 \-]{3,10}" maxlength="10" autocomplete="postal-code">
+                  <div class="invalid-feedback">Enter a postcode.</div>
                 </div>
                 <div class="col-12 col-md-8">
-                  <label class="form-label" for="city">Ort</label>
+                  <label class="form-label" for="city">City</label>
                   <input class="form-control" id="city" name="city" required maxlength="80" autocomplete="address-level2">
-                  <div class="invalid-feedback">Bitte einen Ort eintragen.</div>
+                  <div class="invalid-feedback">Please enter a city.</div>
                 </div>
                 <div class="col-12">
-                  <label class="form-label" for="street">Straße</label>
+                  <label class="form-label" for="street">Street</label>
                   <input class="form-control" id="street" name="street" required maxlength="120" autocomplete="street-address">
-                  <div class="invalid-feedback">Bitte eine Straße eintragen.</div>
+                  <div class="invalid-feedback">Please enter a street.</div>
                 </div>
                 <div class="col-12">
-                  <label class="form-label" for="card">Kartennummer</label>
-                  <input class="form-control" id="card" name="card" required inputmode="numeric" pattern="[0-9 ]{16,19}" maxlength="19" placeholder="Kartennummer" autocomplete="off">
-                  <div class="invalid-feedback">Bitte die Kartennummer prüfen.</div>
+                  <label class="form-label" for="card">Card number</label>
+                  <input class="form-control" id="card" name="card" required inputmode="numeric" pattern="[0-9 ]{16,19}" maxlength="19" placeholder="Card number" autocomplete="off">
+                  <div class="invalid-feedback">Please check the card number.</div>
                 </div>
                 <div class="col-6">
-                  <label class="form-label" for="expiry">Gültig bis</label>
-                  <input class="form-control" id="expiry" name="expiry" required placeholder="MM/JJ" pattern="(0[1-9]|1[0-2])/[0-9]{2}" maxlength="5" autocomplete="off">
-                  <div class="invalid-feedback">Format MM/JJ.</div>
+                  <label class="form-label" for="expiry">Valid until</label>
+                  <input class="form-control" id="expiry" name="expiry" required placeholder="MM/YY" pattern="(0[1-9]|1[0-2])/[0-9]{2}" maxlength="5" autocomplete="off">
+                  <div class="invalid-feedback">Use MM/YY.</div>
                 </div>
                 <div class="col-6">
-                  <label class="form-label" for="cvc">Prüfzahl</label>
+                  <label class="form-label" for="cvc">Security code</label>
                   <input class="form-control" id="cvc" name="cvc" required inputmode="numeric" pattern="[0-9]{3}" maxlength="3" autocomplete="off">
-                  <div class="invalid-feedback">Drei Ziffern.</div>
+                  <div class="invalid-feedback">Three digits.</div>
                 </div>
               </div>
-              <button class="btn btn-primary mt-4" type="submit">Jetzt bezahlen</button>
+              <button class="btn btn-primary mt-4" type="submit">Pay now</button>
             </div>
           </form>
         </div>

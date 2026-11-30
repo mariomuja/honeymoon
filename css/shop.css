@@ -85,10 +85,18 @@ h1, h2, .navbar-brand, .price, .display-5, .display-6 {
 }
 
 .menu-card {
+  overflow: hidden;
   border: 0;
   border-radius: 1.4rem;
   background: #fff;
   box-shadow: 0 0.7rem 0 var(--tint, var(--sun));
+}
+
+.menu-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
 }
 
 .menu-title {
@@ -101,7 +109,7 @@ h1, h2, .navbar-brand, .price, .display-5, .display-6 {
 
 .menu-parts span {
   display: inline-block;
-  min-width: 4.6rem;
+  min-width: 5.2rem;
   margin-right: 0.35rem;
   padding: 0.05rem 0.45rem;
   border-radius: 999px;

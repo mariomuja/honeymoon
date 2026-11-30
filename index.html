@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Honeymoon Löffel · Menüs für Kleinkinder</title>
-    <meta name="description" content="Mario's Honeymoon. Menüs für Kleinkinder mit Essen, Getränk und Dessert.">
+    <title>Honeymoon · Toddler menus</title>
+    <meta name="description" content="Mario's Honeymoon. Toddler menus with food, a drink, and dessert.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -22,9 +22,9 @@
           <span class="brand-tag">Mario's Honeymoon - order your meal today</span>
         </a>
         <div class="ms-auto d-flex gap-2">
-          <a class="btn btn-outline-primary btn-sm" href="bewertung.html">Bewerten</a>
+          <a class="btn btn-outline-primary btn-sm" href="bewertung.html">Rate us</a>
           <button class="btn btn-primary btn-sm position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#cart" aria-controls="cart">
-            Korb
+            Basket
             <span class="badge text-bg-light ms-1 d-none" data-cart-count>0</span>
           </button>
         </div>
@@ -32,26 +32,26 @@
     </nav>
     <main class="container">
       <header class="hero">
-        <p class="eyebrow">Heute auf dem Löffel</p>
-        <h1 class="display-5">Zehn Menüs. Ein Löffel. Viel Gekicher.</h1>
-        <p class="lead">Essen, Getränk und Dessert für kleine Münder. Frisch zusammengestellt und bis vor die Tür gebracht.</p>
+        <p class="eyebrow">On the spoon today</p>
+        <h1 class="display-5">Ten menus. One spoon. Plenty of giggles.</h1>
+        <p class="lead">Food, a drink, and dessert for small mouths. Freshly put together and brought to the door.</p>
         <div id="added" class="alert alert-success d-none mt-3" role="status"></div>
       </header>
       <div id="menu-grid" class="row g-4 py-4"></div>
     </main>
     <footer class="site-footer">
-      <div class="container text-center">Mario's Honeymoon · Menüs für Kleinkinder</div>
+      <div class="container text-center">Mario's Honeymoon · Toddler menus</div>
     </footer>
     <div class="offcanvas offcanvas-end" tabindex="-1" id="cart" aria-labelledby="cart-title">
       <div class="offcanvas-header">
-        <h2 class="offcanvas-title h4" id="cart-title">Dein Korb</h2>
-        <button class="btn-close" type="button" data-bs-dismiss="offcanvas" aria-label="Schließen"></button>
+        <h2 class="offcanvas-title h4" id="cart-title">Your basket</h2>
+        <button class="btn-close" type="button" data-bs-dismiss="offcanvas" aria-label="Close"></button>
       </div>
       <div class="offcanvas-body d-flex flex-column">
         <div id="drawer-lines" class="mb-3"></div>
         <div class="mt-auto">
-          <p class="fs-5 fw-semibold">Summe <span id="drawer-total">0,00 €</span></p>
-          <a id="drawer-checkout" class="btn btn-primary w-100" href="kasse.html">Zur Kasse</a>
+          <p class="fs-5 fw-semibold">Total <span id="drawer-total">€0.00</span></p>
+          <a id="drawer-checkout" class="btn btn-primary w-100" href="kasse.html">Checkout</a>
         </div>
       </div>
     </div>

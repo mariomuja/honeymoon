@@ -1,14 +1,10 @@
-# Honeymoon Löffel
+# Honeymoon
 
-Fiktiver Shop für Kleinkind-Menüs: https://honeymoon-shop.vercel.app
+Toddler meal shop: https://honeymoon-shop.vercel.app
 
-`honeymoon.vercel.app` war bereits belegt. Bestellung, Lieferung und Bezahlung laufen nur im Browser. Es gibt keinen Zahlungsdienst und keine Küche.
+`honeymoon.vercel.app` was already taken. The basket and the last order stay in the browser (`localStorage` and `sessionStorage`). The card number is checked for length and is not stored.
 
-Die Seiten:
-
-- `index.html` zeigt zehn Menüs aus Essen, Getränk und Dessert.
-- `kasse.html` nimmt eine erfundene Adresse und eine Kartennummer entgegen und markiert die Bestellung als bezahlt.
-- `danke.html` zeigt die simulierte Quittung.
-- `bewertung.html` lässt die Auslieferung mit bis zu fünf Sternen bewerten.
-
-Kartendaten bleiben nicht gespeichert. Der Korb liegt in `localStorage`, die letzte Bestellung in `sessionStorage`.
+- `index.html` shows ten menus, each with a photo, food, a drink, and dessert.
+- `kasse.html` takes a delivery address and a card number.
+- `danke.html` shows the receipt.
+- `bewertung.html` rates the delivery with up to five stars.

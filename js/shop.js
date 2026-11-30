@@ -8,7 +8,7 @@ function escapeHtml(value) {
 }
 
 function euro(cents) {
-  return new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(cents / 100)
+  return new Intl.NumberFormat("en-GB", { style: "currency", currency: "EUR" }).format(cents / 100)
 }
 
 function readCart() {
@@ -66,7 +66,7 @@ function lineList(target) {
   const lines = cartLines()
   if (!target) return lines
   if (lines.length === 0) {
-    target.innerHTML = '<p class="text-secondary mb-0">Der Korb ist noch leer. Ein Menü genügt für den Anfang.</p>'
+    target.innerHTML = '<p class="text-secondary mb-0">The basket is still empty. One menu is enough to start.</p>'
     return lines
   }
   target.innerHTML = lines
@@ -92,20 +92,21 @@ function paintShop() {
       (menu) => `
         <div class="col-12 col-md-6 col-xl-4">
           <article class="card menu-card h-100" style="--tint:${menu.tint}">
+            <img class="menu-photo" src="images/${menu.image}" alt="${escapeHtml(menu.name)}">
             <div class="card-body d-flex flex-column">
-              <h2 class="h4 menu-title">${menu.name}</h2>
-              <p class="menu-joke">${menu.joke}</p>
+              <h2 class="h4 menu-title">${escapeHtml(menu.name)}</h2>
+              <p class="menu-joke">${escapeHtml(menu.joke)}</p>
               <ul class="list-unstyled menu-parts mb-3">
-                <li><span>Essen</span> ${menu.food}</li>
-                <li><span>Getränk</span> ${menu.drink}</li>
-                <li><span>Dessert</span> ${menu.dessert}</li>
+                <li><span>Food</span> ${escapeHtml(menu.food)}</li>
+                <li><span>Drink</span> ${escapeHtml(menu.drink)}</li>
+                <li><span>Dessert</span> ${escapeHtml(menu.dessert)}</li>
               </ul>
               <div class="mt-auto d-flex flex-wrap align-items-center justify-content-between gap-2">
                 <div class="price">${euro(menu.cents)}</div>
                 <div class="d-flex align-items-center gap-2">
-                  <label class="visually-hidden" for="qty-${menu.id}">Anzahl ${menu.name}</label>
+                  <label class="visually-hidden" for="qty-${menu.id}">Quantity ${escapeHtml(menu.name)}</label>
                   <input id="qty-${menu.id}" class="form-control qty-input" type="number" min="1" max="9" value="1" inputmode="numeric">
-                  <button class="btn btn-primary" type="button" data-add="${menu.id}">In den Korb</button>
+                  <button class="btn btn-primary" type="button" data-add="${menu.id}">Add to basket</button>
                 </div>
               </div>
             </div>
@@ -121,7 +122,7 @@ function paintShop() {
     const toast = document.querySelector("#added")
     const menu = menus.find((entry) => entry.id === button.dataset.add)
     if (toast && menu) {
-      toast.textContent = `${menu.name} liegt im Korb.`
+      toast.textContent = `${menu.name} is in the basket.`
       toast.classList.remove("d-none")
     }
     paintDrawer()
@@ -164,7 +165,7 @@ function paintCheckout() {
     }
     const button = form.querySelector("[type=submit]")
     button.disabled = true
-    button.textContent = "Wird abgebucht …"
+    button.textContent = "Taking payment …"
     const order = {
       number: `HM-${Math.floor(1000 + Math.random() * 9000)}`,
       lines: cartLines().map((line) => ({
@@ -196,9 +197,9 @@ function paintThanks() {
   }
   if (!order?.number) {
     root.innerHTML = `
-      <h1 class="display-6">Noch keine Bestellung</h1>
-      <p>Wähle zuerst ein Menü. Die Bestätigung erscheint hier nach der Zahlung.</p>
-      <a class="btn btn-primary" href="index.html">Menüs ansehen</a>`
+      <h1 class="display-6">No order yet</h1>
+      <p>Choose a menu first. The receipt appears here after payment.</p>
+      <a class="btn btn-primary" href="index.html">See the menus</a>`
     return
   }
   const rows = order.lines
@@ -208,25 +209,25 @@ function paintThanks() {
     )
     .join("")
   root.innerHTML = `
-    <p class="eyebrow">Zahlung erhalten</p>
-    <h1 class="display-5">Danke, ${escapeHtml(order.name.split(" ")[0])}.</h1>
-    <p class="lead">Bestellung <strong>${escapeHtml(order.number)}</strong> ist bezahlt. Wir machen uns auf den Weg nach ${escapeHtml(order.city)}.</p>
+    <p class="eyebrow">Payment received</p>
+    <h1 class="display-5">Thank you, ${escapeHtml(order.name.split(" ")[0])}.</h1>
+    <p class="lead">Order <strong>${escapeHtml(order.number)}</strong> is paid. We are on the way to ${escapeHtml(order.city)}.</p>
     <ul class="list-unstyled receipt">${rows}</ul>
-    <p class="fs-4 fw-semibold">Summe ${euro(order.totalCents)}</p>
+    <p class="fs-4 fw-semibold">Total ${euro(order.totalCents)}</p>
     <div class="d-flex flex-wrap gap-2">
-      <a class="btn btn-primary" href="bewertung.html">Auslieferung bewerten</a>
-      <a class="btn btn-outline-primary" href="index.html">Noch ein Menü</a>
+      <a class="btn btn-primary" href="bewertung.html">Rate the delivery</a>
+      <a class="btn btn-outline-primary" href="index.html">Another menu</a>
     </div>`
 }
 
 const thanksLine = "Thanks a lot for choosing us."
 const jokes = [
-  "Der Löffel hat Beifall geklatscht.",
-  "Fünf Sterne, fast kein Brei im Haar.",
-  "Das Dessert wurde freiwillig aufgegessen. Historisch.",
-  "Wir sagen danke, das Lätzchen auch.",
-  "Der Hochstuhl möchte eine Zugabe. Wir auch.",
-  "Nächster Brei ist schon warm in der Fantasie.",
+  "The spoon took a bow.",
+  "Five stars, almost no porridge in the hair.",
+  "The dessert was finished on purpose. Historic.",
+  "We say thank you. The bib agrees.",
+  "The high chair wants an encore. So do we.",
+  "The next bowl is already warm in our heads.",
 ]
 
 function paintRating() {
