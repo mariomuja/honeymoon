@@ -74,6 +74,37 @@ h1, h2, .navbar-brand, .price, .display-5, .display-6 {
   padding: 1.5rem 0 0.5rem;
 }
 
+.hero-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+
+.hero-copy {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.hero-copy h1 {
+  margin-bottom: 0;
+}
+
+.hero-faces {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.4rem;
+}
+
+.hero-faces img {
+  width: 3.4rem;
+  height: 3.4rem;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.22rem 0 rgba(61, 44, 41, 0.12);
+}
+
 .eyebrow {
   display: inline-block;
   margin-bottom: 0.4rem;
@@ -153,12 +184,18 @@ h1, h2, .navbar-brand, .price, .display-5, .display-6 {
   background: #fff3bf;
 }
 
+.baby-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
 .baby-row img {
-  width: 100%;
+  width: clamp(4.75rem, 12vw, 8.5rem);
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 1.4rem;
-  box-shadow: 0 0.45rem 0 rgba(61, 44, 41, 0.12);
+  border-radius: 1rem;
+  box-shadow: 0 0.3rem 0 rgba(61, 44, 41, 0.12);
 }
 
 .star-row {
