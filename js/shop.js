@@ -190,7 +190,7 @@ function paintCheckout() {
     window.setTimeout(() => {
       sessionStorage.setItem(orderKey, JSON.stringify(order))
       writeCart({})
-      window.location.href = "danke.html"
+      window.location.href = "thanks.html"
     }, 900)
   })
 }
@@ -224,7 +224,7 @@ function paintThanks() {
     <ul class="list-unstyled receipt">${rows}</ul>
     <p class="fs-4 fw-semibold">Total ${euro(order.totalCents)}</p>
     <div class="d-flex flex-wrap gap-2">
-      <a class="btn btn-primary" href="bewertung.html">Rate the delivery</a>
+      <a class="btn btn-primary" href="rating.html">Rate the delivery</a>
       <a class="btn btn-outline-primary" href="index.html">Another menu</a>
     </div>`
 }
